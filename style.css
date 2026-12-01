@@ -1,0 +1,34 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% -10%,#6d28d9,#1e1b4b 65%) fixed}
+button{font-family:inherit;touch-action:manipulation;transition:transform .12s,background .2s}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+.rope{background:repeating-linear-gradient(115deg,#92400e 0 6px,#d97706 6px 12px)}
+.bob{animation:bob 1.2s ease-in-out infinite;transform-origin:50% 100%}
+.pull{animation:tug .45s ease-out;transform-origin:50% 100%}
+@keyframes bob{50%{transform:rotate(-3deg) translateY(-2px)}}
+@keyframes tug{0%{transform:rotate(0)}40%{transform:rotate(-16deg) translateX(-6px)}100%{transform:rotate(0)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.popin{animation:pop .5s ease-out both}.shake{animation:shake .3s}
+.title{font-weight:700;letter-spacing:.02em;text-shadow:0 5px 0 #4c1d95,0 10px 22px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){.bob,.pull,.popin,.shake{animation:none}}
+
+/* ---- arcade theme ---- */
+body{background:radial-gradient(circle at 50% -10%,#7c3aed,#2e1065 55%,#1e1b4b) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 10%,rgba(255,255,255,.22),transparent 14%),radial-gradient(circle at 92% 10%,rgba(255,255,255,.22),transparent 14%),radial-gradient(circle at 50% 105%,rgba(250,204,21,.2),transparent 45%)}
+#root{position:relative}
+.title{text-shadow:none}
+.gold,.ice{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #3b0764) drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.gold{background-image:linear-gradient(#fff7ae,#fbbf24 55%,#f59e0b)}
+.ice{background-image:linear-gradient(#fff,#7dd3fc 55%,#2563eb)}
+.btn-gold{background:linear-gradient(#fde047,#f59e0b);color:#3b1d00;border:3px solid #fff7c2;box-shadow:0 6px 0 #b45309,0 10px 20px rgba(0,0,0,.35)}
+.btn-glass{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn-glass:hover{background:rgba(255,255,255,.26)}
+.card{background:linear-gradient(rgba(91,33,182,.88),rgba(49,17,110,.92));border:3px solid rgba(196,181,253,.6);border-radius:28px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#6d28d9,#a855f7,#6d28d9);padding:.35rem 1.6rem;border-radius:10px;font-weight:700;border:2px solid #c4b5fd;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.badge{border:3px solid rgba(255,255,255,.75);border-radius:20px;padding:6px 16px;font-weight:700;font-size:1.1rem;line-height:1.15;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.pill{background:linear-gradient(#1e1b4b,#312e81);border:3px solid #fbbf24;border-radius:999px;padding:2px 22px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.glow{filter:drop-shadow(0 0 18px rgba(250,204,21,.8))}
